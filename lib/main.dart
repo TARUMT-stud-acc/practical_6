@@ -116,6 +116,7 @@ class _MyHomePageState extends State<MyHomePage> {
     } else {
       myAlertDialog();
     }
+
   }
 
   @override
@@ -201,6 +202,17 @@ class _MyHomePageState extends State<MyHomePage> {
                   if (value == null || value.isEmpty) {
                     return 'Please enter interest rate';
                   }
+
+                  final rate = double.tryParse(value);
+                  if (rate == null) {
+                    return 'Enter a valid number';
+                  }
+
+                  if (_cartType == 1 && (rate < 2.5 || rate > 3.2)) {
+                    return 'New car interest rate must be between 2.5% and 3.2%';
+                  } else if (_cartType == 2 && (rate < 3.2 || rate > 4.45)) {
+                    return 'Used car interest rate must be between 3.2% and 4.45%';
+                  }
                   return null;
                 },
               ),
@@ -244,6 +256,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 }
               },
                   child: Text('Calculate'))
+
             ],
           ),
         ),
